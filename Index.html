@@ -1,0 +1,266 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:var(--font-sans)}
+.wrap{max-width:660px;margin:0 auto;padding:1rem 0}
+.section{margin-bottom:1.5rem}
+.sec-title{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--color-text-secondary);margin-bottom:10px;padding-bottom:6px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:10px}
+.step-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.step-row:last-child{border-bottom:none;padding-bottom:0}
+.step-num{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0;background:#E6F1FB;color:#0C447C}
+.step-body{flex:1}
+.step-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px}
+.step-sub{font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.code-box{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:8px 12px;font-family:var(--font-mono);font-size:12px;color:var(--color-text-primary);margin-top:6px;word-break:break-all}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500}
+.badge.blue{background:#E6F1FB;color:#0C447C}
+.badge.green{background:#EAF3DE;color:#27500A}
+.badge.amber{background:#FAEEDA;color:#633806}
+.badge.red{background:#FCEBEB;color:#791F1F}
+.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.method-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem}
+.method-title{font-size:13px;font-weight:500;margin-bottom:4px;color:var(--color-text-primary)}
+.method-sub{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px}
+.info-row:last-child{border-bottom:none}
+.tab-bar{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tab{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);transition:all .15s}
+.tab.on{background:#185FA5;color:#fff;border-color:#185FA5}
+.tab-content{display:none}.tab-content.on{display:block}
+</style>
+<div class="wrap">
+
+<div class="tab-bar">
+  <div class="tab on" onclick="switchTab('apk')">APK build</div>
+  <div class="tab" onclick="switchTab('share')">Share with participants</div>
+  <div class="tab" onclick="switchTab('admin')">Admin access</div>
+  <div class="tab" onclick="switchTab('progress')">Check progress</div>
+</div>
+
+<div class="tab-content on" id="tab-apk">
+  <div class="section">
+    <div class="sec-title">Option A — Fastest: wrap as Android APK using PWA Builder (free, no coding)</div>
+    <div class="card">
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-title">Host the app on GitHub Pages (free)</div>
+          <div class="step-sub">Go to github.com → Create new repo named <em>secureo-app</em> → Upload the HTML file → Go to Settings → Pages → Deploy from main branch. You get a free URL instantly.</div>
+          <div class="code-box">https://yourusername.github.io/secureo-app</div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">Go to PWA Builder</div>
+          <div class="step-sub">Visit pwabuilder.com → Paste your GitHub Pages URL → Click Start. It analyses your app automatically.</div>
+          <div class="code-box">https://www.pwabuilder.com</div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-title">Generate Android APK</div>
+          <div class="step-sub">Click "Package for stores" → Select Android → Download the APK. Takes about 2 minutes. No coding or Android Studio needed.</div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <div class="step-title">Distribute APK to participants</div>
+          <div class="step-sub">Share the APK file via WhatsApp, email, or Google Drive link. Participants download and install it on their Android phones. Done.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-title">Option B — iOS + Android: use Capacitor (developer needed, ~2 hrs)</div>
+    <div class="card">
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-title">Install Capacitor</div>
+          <div class="step-sub">Requires Node.js. Run in terminal:</div>
+          <div class="code-box">npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/ios</div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">Initialise and add platforms</div>
+          <div class="code-box">npx cap init Secureo com.secureo.app<br>npx cap add android<br>npx cap add ios</div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-title">Build APK</div>
+          <div class="code-box">npx cap copy android<br>npx cap open android</div>
+          <div class="step-sub" style="margin-top:5px">Android Studio opens → Build → Generate Signed APK → done.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-title">App identity (use for manifest + store listing)</div>
+    <div class="card">
+      <div class="info-row"><span style="color:var(--color-text-secondary)">App name</span><span style="font-weight:500">Secureo</span></div>
+      <div class="info-row"><span style="color:var(--color-text-secondary)">Tagline</span><span style="font-weight:500">Secure your future</span></div>
+      <div class="info-row"><span style="color:var(--color-text-secondary)">Package ID</span><span style="font-family:var(--font-mono);font-size:12px">com.secureo.induction</span></div>
+      <div class="info-row"><span style="color:var(--color-text-secondary)">Primary colour</span><span><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#185FA5;vertical-align:middle;margin-right:6px"></span>#185FA5</span></div>
+      <div class="info-row"><span style="color:var(--color-text-secondary)">Theme</span><span>Dark navy + blue — modern fintech</span></div>
+      <div class="info-row"><span style="color:var(--color-text-secondary)">Version</span><span>1.0.0 — 5-day induction</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="tab-content" id="tab-share">
+  <div class="section">
+    <div class="sec-title">How to share with your batch</div>
+    <div class="method-grid">
+      <div class="method-card">
+        <div style="font-size:20px;margin-bottom:6px">📱</div>
+        <div class="method-title">WhatsApp (easiest)</div>
+        <div class="method-sub">Send the APK file directly in your batch WhatsApp group. Participants tap to download and install. Enable "Install unknown apps" on Android.</div>
+      </div>
+      <div class="method-card">
+        <div style="font-size:20px;margin-bottom:6px">🔗</div>
+        <div class="method-title">Web link (no install needed)</div>
+        <div class="method-sub">Share your GitHub Pages URL. Works on any phone browser — no app install required. Best for quick access.</div>
+      </div>
+      <div class="method-card">
+        <div style="font-size:20px;margin-bottom:6px">☁️</div>
+        <div class="method-title">Google Drive</div>
+        <div class="method-sub">Upload APK to Drive → Share link → Anyone with link can download. Useful for batches with slow WhatsApp connections.</div>
+      </div>
+      <div class="method-card">
+        <div style="font-size:20px;margin-bottom:6px">📧</div>
+        <div class="method-title">Email / LMS</div>
+        <div class="method-sub">Attach APK or paste the web URL in your training email or LMS system. Keeps all training materials in one place.</div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="sec-title">Sample message to send participants</div>
+    <div class="card">
+      <div style="font-size:13px;line-height:1.8;color:var(--color-text-primary)">
+        Hi team! Welcome to your 5-day insurance induction.<br><br>
+        Download the <strong>Secureo</strong> app using the link below. Each day, open the app, go to that day's topics, read the lesson, and take the quiz. Your scores are tracked automatically.<br><br>
+        <span style="color:#185FA5">[ Your app link / APK here ]</span><br><br>
+        Login: use your mobile number + OTP (1234 for demo)<br>
+        Admin can view your progress live. Give your best!
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="sec-title">Android install tip for participants</div>
+    <div class="card">
+      <div class="step-row">
+        <div class="step-num" style="background:#FAEEDA;color:#633806">!</div>
+        <div class="step-body">
+          <div class="step-title">Enable "Install unknown apps" on Android</div>
+          <div class="step-sub">Settings → Apps → Special app access → Install unknown apps → Allow for WhatsApp / browser. This is a one-time step needed to install APKs from outside the Play Store.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="tab-content" id="tab-admin">
+  <div class="section">
+    <div class="sec-title">Admin login credentials</div>
+    <div class="card">
+      <div class="info-row"><span style="color:var(--color-text-secondary)">How to login</span><span>On the login screen → tap "Admin login"</span></div>
+      <div class="info-row"><span style="color:var(--color-text-secondary)">Admin password</span><span style="font-family:var(--font-mono);font-weight:500;background:#EAF3DE;color:#27500A;padding:3px 10px;border-radius:6px">admin123</span></div>
+      <div class="info-row"><span style="color:var(--color-text-secondary)">Change password</span><span style="color:var(--color-text-secondary);font-size:12px">Edit ADMIN_PASS in the app code</span></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="sec-title">What you can see in the admin dashboard</div>
+    <div class="card">
+      <div class="step-row">
+        <div class="step-num" style="background:#EEEDFE;color:#26215C"><i class="ti ti-users" style="font-size:13px"></i></div>
+        <div class="step-body"><div class="step-title">All participants ranked by XP</div><div class="step-sub">Live leaderboard — name, mobile, XP, days completed, accuracy %</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-num" style="background:#EEEDFE;color:#26215C"><i class="ti ti-calendar" style="font-size:13px"></i></div>
+        <div class="step-body"><div class="step-title">Filter by day</div><div class="step-sub">See scores for Day 1 / Day 2 / Day 3 / Day 4 / Day 5 separately</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-num" style="background:#EEEDFE;color:#26215C"><i class="ti ti-download" style="font-size:13px"></i></div>
+        <div class="step-body"><div class="step-title">Export to CSV</div><div class="step-sub">One tap → downloads a full scorecard spreadsheet with every participant's topic-by-topic scores</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-num" style="background:#EEEDFE;color:#26215C"><i class="ti ti-chart-bar" style="font-size:13px"></i></div>
+        <div class="step-body"><div class="step-title">Batch averages</div><div class="step-sub">Avg XP, avg accuracy, total participants — at a glance stats for your whole batch</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="sec-title">Upgrade: real-time cloud sync (optional)</div>
+    <div class="card">
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-body"><div class="step-title">Connect Firebase (free tier)</div><div class="step-sub">Firebase Realtime Database lets all participant scores sync to a central cloud. Any admin can see live scores from any device — not just the local browser.</div><div class="code-box">firebase.google.com → Create project → Add web app → Copy config</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-body"><div class="step-title">Replace localStorage with Firebase calls</div><div class="step-sub">I can generate the upgraded code with Firebase sync — just ask and I'll build it for you.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="tab-content" id="tab-progress">
+  <div class="section">
+    <div class="sec-title">How to check participant progress — step by step</div>
+    <div class="card">
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-body"><div class="step-title">Open Secureo on your phone or browser</div><div class="step-sub">Go to the app URL or open the APK on your device.</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-body"><div class="step-title">Tap "Admin login" on the login screen</div><div class="step-sub">Below the OTP login, you will see a small "Admin login" button.</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div class="step-body"><div class="step-title">Enter password: admin123</div><div class="step-sub">You are now inside the admin dashboard.</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">4</div>
+        <div class="step-body"><div class="step-title">View the leaderboard</div><div class="step-sub">All participants appear ranked by XP. Colour-coded accuracy: green = 80%+, amber = 50–79%, red = below 50%.</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">5</div>
+        <div class="step-body"><div class="step-title">Filter by day</div><div class="step-sub">Tap "Day 1" … "Day 5" to see scores for that specific day's topics only.</div></div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">6</div>
+        <div class="step-body"><div class="step-title">Export scorecard</div><div class="step-sub">Tap "Export scorecards (CSV)" → file downloads with every participant's name, mobile, XP, and topic-by-topic accuracy. Open in Excel or Google Sheets.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="sec-title">What each column in the CSV means</div>
+    <div class="card">
+      <div class="info-row"><span style="color:var(--color-text-secondary)">Name / Mobile</span><span style="font-size:12px">Participant identity</span></div>
+      <div class="info-row"><span style="color:var(--color-text-secondary)">XP</span><span style="font-size:12px">Total experience points (10 XP per correct answer)</span></div>
+      <div class="info-row"><span style="color:var(--color-text-secondary)">Streak</span><span style="font-size:12px">Consecutive quizzes completed</span></div>
+      <div class="info-row"><span style="color:var(--color-text-secondary)">D1: Topic name (%)</span><span style="font-size:12px">Score % for that specific topic quiz</span></div>
+      <div class="info-row"><span style="color:var(--color-text-secondary)">Blank cell</span><span style="font-size:12px">Participant has not attempted that topic yet</span></div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+function switchTab(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('on'));
+  document.getElementById('tab-'+id).classList.add('on');
+  event.target.classList.add('on');
+}
+</script>
